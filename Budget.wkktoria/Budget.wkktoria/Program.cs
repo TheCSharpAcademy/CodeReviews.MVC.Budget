@@ -1,7 +1,15 @@
+using Budget.wkktoria;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+var configuration = builder.Configuration;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var connectionString = configuration.GetConnectionString("Budget") ??
+                       throw new NullReferenceException("Connection string is missing.");
+builder.Services.AddDbContext<BudgetDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
