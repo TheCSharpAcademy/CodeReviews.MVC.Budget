@@ -55,4 +55,22 @@ public class TransactionsController(ITransactionService transactionService) : Co
 
         return RedirectToAction("Index", "Home");
     }
+
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return PartialView("_TransactionCreateForm");
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(TransactionCreateViewModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            await transactionService.CreateTransactionAsync(model);
+        }
+
+        return PartialView("_TransactionCreateForm", model);
+    }
 }

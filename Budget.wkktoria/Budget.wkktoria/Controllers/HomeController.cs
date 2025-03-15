@@ -11,6 +11,13 @@ public class HomeController(ITransactionService transactionService) : Controller
     public async Task<IActionResult> Index()
     {
         var transactions = await transactionService.GetAllTransactionsAsync();
+
+        var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
+        if (isAjax)
+        {
+            return PartialView("_TransactionsTable", transactions);
+        }
+
         return View(transactions);
     }
 

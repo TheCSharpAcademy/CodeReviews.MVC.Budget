@@ -8,9 +8,15 @@
     <h1 class="display-4">Welcome to the Budget!</h1>
 </div>
 
+<div>
+    <button class="btn btn-success" id="addTransactionButton" data-target="#transactionCreateModal"
+            data-url="@Url.Action("Create", "Transactions")">Add transaction
+    </button>
+</div>
+
 @if (Model.Any())
 {
-    <table class="table">
+    <table class="table" id="transactions" data-url="@Url.Action("Index", "Home")">
         <thead>
         <tr>
             <th>
@@ -72,7 +78,8 @@ else
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="transactionDeleteModalLabel">Are you sure you want to delete this transaction?</h1>
+                <h1 class="modal-title fs-5" id="transactionDeleteModalLabel">Are you sure you want to delete this
+                    transaction?</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="transactionDeleteModalBody">
@@ -84,8 +91,12 @@ else
     </div>
 </div>
 
+<div id="transactionCreateModalPlaceholder"></div>
+
 @section Scripts
 {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
     <script>
         function openDetailsModal(transactionId) {
             $.ajax({
@@ -116,5 +127,43 @@ else
                 }
             })
         }
+
+        $(function () {
+            let createPlaceholderElement = $('#transactionCreateModalPlaceholder');
+            $('button[id="addTransactionButton"]')
+                .click(function () {
+                    let url = $(this).data('url');
+                    $.get(url, function (data) {
+                        createPlaceholderElement.html(data);
+                        createPlaceholderElement.find('.modal').modal('show');
+                    })
+                })
+
+            createPlaceholderElement.on('click', 'button[id="createTransactionButton"]', function (event) {
+                event.preventDefault();
+
+                let form = $(this).parents('.modal').find('form');
+                let actionUrl = form.attr('action');
+                let dataToSend = form.serialize();
+
+                $.post(actionUrl, dataToSend).done(function (data) {
+                    let newBody = $('#transactionCreateModalBody', data)
+                    createPlaceholderElement.find('#transactionCreateModalBody').replaceWith(newBody);
+                    console.log(newBody);
+
+                    let isValid = newBody.find('[name="isValid"]').val() === 'True';
+                    if (isValid) {
+                        let transactionsTableElement = $('#transactions');
+                        let transactionsTableUrl = transactionsTableElement.data('url');
+                        
+                        $.get(transactionsTableUrl).done(function (table) {
+                            transactionsTableElement.replaceWith(table);
+                        });
+
+                        createPlaceholderElement.find('.modal').modal('hide');
+                    }
+                })
+            })
+        })
     </script>
 }

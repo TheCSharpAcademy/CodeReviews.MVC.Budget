@@ -1,0 +1,36 @@
+@model IEnumerable<TransactionViewModel>
+
+<table class="table" id="transactions" data-url="@Url.Action("Index", "Home")">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Amount)
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var transaction in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => transaction.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => transaction.Amount)
+            </td>
+            <td>
+                <button class="btn btn-primary" onclick="openDetailsModal('@transaction.Id')">View details</button>
+                <button class="btn btn-danger" onclick="openDeleteModal('@transaction.Id')">Delete</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+    <tfoot>
+    <th colspan="2">Total transactions</th>
+    <td>@Model.Count()</td>
+    </tfoot>
+</table>

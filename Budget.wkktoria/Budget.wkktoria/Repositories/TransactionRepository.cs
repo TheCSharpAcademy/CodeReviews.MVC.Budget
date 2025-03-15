@@ -28,4 +28,10 @@ public class TransactionRepository(BudgetDbContext dbContext) : ITransactionRepo
         dbContext.Transactions.Remove(transactionToDelete);
         await dbContext.SaveChangesAsync();
     }
+
+    public async Task AddAsync(Transaction transaction)
+    {
+        dbContext.Transactions.Add(transaction);
+        await dbContext.SaveChangesAsync();
+    }
 }

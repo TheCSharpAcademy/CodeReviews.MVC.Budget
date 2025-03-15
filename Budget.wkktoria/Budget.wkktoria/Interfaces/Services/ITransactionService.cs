@@ -12,4 +12,6 @@ public interface ITransactionService
     public Task<List<TransactionViewModel>> GetAllTransactionsAsync();
 
     public Task DeleteTransactionAsync(Transaction transaction);
+
+    public Task CreateTransactionAsync(TransactionCreateViewModel transactionCreateViewModel);
 }

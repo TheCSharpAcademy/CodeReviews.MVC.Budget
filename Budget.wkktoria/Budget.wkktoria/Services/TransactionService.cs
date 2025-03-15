@@ -58,4 +58,15 @@ public class TransactionService(ITransactionRepository transactionRepository) : 
     {
         await transactionRepository.DeleteAsync(transaction.Id);
     }
+
+    public async Task CreateTransactionAsync(TransactionCreateViewModel transactionCreateViewModel)
+    {
+        await transactionRepository.AddAsync(new Transaction
+        {
+            Id = Guid.NewGuid(),
+            Date = transactionCreateViewModel.Date,
+            Amount = transactionCreateViewModel.Amount,
+            Description = transactionCreateViewModel.Description
+        });
+    }
 }
