@@ -1,25 +1,17 @@
 using System.Diagnostics;
+using Budget.wkktoria.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 using Budget.wkktoria.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace Budget.wkktoria.Controllers;
 
-public class HomeController(BudgetDbContext dbContext) : Controller
+public class HomeController(ITransactionService transactionService) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        var transactions = await dbContext.Transactions.ToListAsync();
-
+        var transactions = await transactionService.GetAllTransactionsAsync();
         return View(transactions);
-    }
-
-    [HttpGet]
-    public async Task<PartialViewResult> GetTransactionDetails(Guid id)
-    {
-        var transaction = await dbContext.Transactions.FirstAsync(transaction => transaction.Id == id);
-        return PartialView("_TransactionDetails", transaction);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

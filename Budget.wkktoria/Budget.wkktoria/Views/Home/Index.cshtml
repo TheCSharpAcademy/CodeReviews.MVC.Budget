@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Budget.wkktoria.Entities.Transaction>
+﻿@model IEnumerable<TransactionViewModel>
 
 @{
     ViewData["Title"] = "Home Page";
@@ -71,7 +71,7 @@ else
     <script>
         function openDetailsModal(transactionId) {
             $.ajax({
-                url: '/Home/GetTransactionDetails',
+                url: '/Transactions/GetTransactionDetails',
                 type: 'GET',
                 data: {id: transactionId},
                 success: function (data) {

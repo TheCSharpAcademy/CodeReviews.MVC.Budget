@@ -1,4 +1,8 @@
 using Budget.wkktoria;
+using Budget.wkktoria.Interfaces.Repositories;
+using Budget.wkktoria.Interfaces.Services;
+using Budget.wkktoria.Repositories;
+using Budget.wkktoria.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +14,9 @@ builder.Services.AddControllersWithViews();
 var connectionString = configuration.GetConnectionString("Budget") ??
                        throw new NullReferenceException("Connection string is missing.");
 builder.Services.AddDbContext<BudgetDbContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<ITransactionService, TransactionService>();
 
 var app = builder.Build();
 

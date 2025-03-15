@@ -1,22 +1,22 @@
-@model Budget.wkktoria.Entities.Transaction
+@model TransactionDetailsViewModel
 
 <dl class="row">
-    <dt class="col-sm-4">
+    <dt class="col-sm-6">
         @Html.DisplayNameFor(model => model.Date)
     </dt>
-    <dd class="col-sm-8">
+    <dd class="col-sm-6">
         @Html.DisplayFor(model => model.Date)
     </dd>
-    <dt class="col-sm-4">
+    <dt class="col-sm-6">
         @Html.DisplayNameFor(model => model.Amount)
     </dt>
-    <dd class="col-sm-8">
+    <dd class="col-sm-6">
         @Html.DisplayFor(model => model.Amount)
     </dd>
-    <dt class="col-sm-4">
+    <dt class="col-sm-6">
         @Html.DisplayNameFor(model => model.Description)
     </dt>
-    <dd class="col-sm-8">
+    <dd class="col-sm-6">
         @Html.DisplayFor(model => model.Description)
     </dd>
 </dl>

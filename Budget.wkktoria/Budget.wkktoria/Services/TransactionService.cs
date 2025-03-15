@@ -1,0 +1,37 @@
+using Budget.wkktoria.Interfaces.Repositories;
+using Budget.wkktoria.Interfaces.Services;
+using Budget.wkktoria.Models;
+
+namespace Budget.wkktoria.Services;
+
+public class TransactionService(ITransactionRepository transactionRepository) : ITransactionService
+{
+    public async Task<TransactionDetailsViewModel?> GetTransactionDetailsAsync(Guid id)
+    {
+        var transaction = await transactionRepository.GetByIdAsync(id);
+
+        if (transaction == null)
+        {
+            return null;
+        }
+
+        return new TransactionDetailsViewModel
+        {
+            Date = transaction.Date,
+            Amount = transaction.Amount,
+            Description = transaction.Description
+        };
+    }
+
+    public async Task<List<TransactionViewModel>> GetAllTransactionsAsync()
+    {
+        var transactions = await transactionRepository.GetAllAsync();
+        return transactions.Select(transaction => new TransactionViewModel
+        {
+            Id = transaction.Id,
+            Date = transaction.Date,
+            Amount = transaction.Amount,
+            Description = transaction.Description
+        }).ToList();
+    }
+}
