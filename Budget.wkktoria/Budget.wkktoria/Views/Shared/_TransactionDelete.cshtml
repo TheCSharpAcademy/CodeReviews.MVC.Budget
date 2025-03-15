@@ -1,10 +1,9 @@
 @model TransactionViewModel
 
-@using (Html.BeginForm("Delete", "Transactions", FormMethod.Post))
-{
+<form asp-action="Delete" asp-controller="Transactions">
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.Id)
-    
+
     <dl class="row">
         <dt class="col-sm-6">
             @Html.DisplayNameFor(model => model.Date)
@@ -25,6 +24,6 @@
             @Html.DisplayFor(model => model.Description)
         </dd>
     </dl>
-    
+
     <button type="submit" class="btn btn-danger">Delete</button>
-}
+</form>
