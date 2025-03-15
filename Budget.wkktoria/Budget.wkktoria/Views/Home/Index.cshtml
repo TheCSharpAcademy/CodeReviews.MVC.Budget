@@ -1,7 +1,87 @@
-﻿@{
+﻿@model IEnumerable<Budget.wkktoria.Entities.Transaction>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome to the Budget!</h1>
 </div>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var transaction in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => transaction.Date)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => transaction.Amount)
+                </td>
+                <td>
+                    <button class="btn btn-primary" onclick="openDetailsModal('@transaction.Id')">View details</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+        <th colspan="2">Total transactions</th>
+        <td>@Model.Count()</td>
+        </tfoot>
+    </table>
+}
+else
+{
+    <p class="text-center">There are no transactions. Try to add one.</p>
+}
+
+<div class="modal fade" id="transactionDetailsModal" tabindex="-1" aria-labelledby="transactionDetailsModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="transactionDetailsModalLabel">Transaction details</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="transactionDetailsModalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script>
+        function openDetailsModal(transactionId) {
+            $.ajax({
+                url: '/Home/GetTransactionDetails',
+                type: 'GET',
+                data: {id: transactionId},
+                success: function (data) {
+                    $('#transactionDetailsModalBody').html(data);
+                    $('#transactionDetailsModal').modal('show');
+                },
+                error: function (error) {
+                    console.error('Error: ' + error);
+                }
+            })
+        }
+    </script>
+}
