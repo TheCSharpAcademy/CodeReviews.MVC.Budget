@@ -34,6 +34,7 @@
                 </td>
                 <td>
                     <button class="btn btn-primary" onclick="openDetailsModal('@transaction.Id')">View details</button>
+                    <button class="btn btn-danger" onclick="openDeleteModal('@transaction.Id')">Delete</button>
                 </td>
             </tr>
         }
@@ -66,6 +67,23 @@ else
     </div>
 </div>
 
+<div class="modal fade" id="transactionDeleteModal" tabindex="-1" aria-labelledby="transactionDeleteModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="transactionDeleteModalLabel">Are you sure you want to delete this transaction?</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="transactionDeleteModalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts
 {
     <script>
@@ -77,6 +95,21 @@ else
                 success: function (data) {
                     $('#transactionDetailsModalBody').html(data);
                     $('#transactionDetailsModal').modal('show');
+                },
+                error: function (error) {
+                    console.error('Error: ' + error);
+                }
+            })
+        }
+
+        function openDeleteModal(transactionId) {
+            $.ajax({
+                url: '/Transactions/Delete',
+                type: 'GET',
+                data: {id: transactionId},
+                success: function (data) {
+                    $('#transactionDeleteModalBody').html(data);
+                    $('#transactionDeleteModal').modal('show');
                 },
                 error: function (error) {
                     console.error('Error: ' + error);

@@ -1,4 +1,6 @@
+using Budget.wkktoria.Entities;
 using Budget.wkktoria.Interfaces.Services;
+using Budget.wkktoria.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Budget.wkktoria.Controllers;
@@ -16,5 +18,41 @@ public class TransactionsController(ITransactionService transactionService) : Co
         }
 
         return PartialView("_TransactionDetails", transaction);
+    }
+
+    [HttpGet]
+    public async Task<PartialViewResult> Delete(Guid id)
+    {
+        var transaction = await transactionService.GetTransactionById(id);
+
+        if (transaction == null)
+        {
+            throw new NullReferenceException("No transaction found.");
+        }
+
+        return PartialView("_TransactionDelete", transaction);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(TransactionViewModel model)
+    {
+        var transactionInDb = await transactionService.GetTransactionById(model.Id);
+
+        if (transactionInDb == null)
+        {
+            throw new NullReferenceException("No transaction found.");
+        }
+
+        var transactionToDelete = new Transaction
+        {
+            Id = transactionInDb.Id,
+            Amount = transactionInDb.Amount,
+            Description = transactionInDb.Description,
+            Date = transactionInDb.Date
+        };
+        await transactionService.DeleteTransactionAsync(transactionToDelete);
+
+        return RedirectToAction("Index", "Home");
     }
 }

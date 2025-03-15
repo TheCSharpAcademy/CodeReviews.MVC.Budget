@@ -7,4 +7,6 @@ public interface ITransactionRepository
     Task<Transaction?> GetByIdAsync(Guid id);
 
     Task<List<Transaction>> GetAllAsync();
+
+    Task DeleteAsync(Guid id);
 }

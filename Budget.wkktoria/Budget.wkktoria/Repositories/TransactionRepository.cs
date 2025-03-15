@@ -15,4 +15,17 @@ public class TransactionRepository(BudgetDbContext dbContext) : ITransactionRepo
     {
         return await dbContext.Transactions.ToListAsync();
     }
+
+    public async Task DeleteAsync(Guid id)
+    {
+        var transactionToDelete = await GetByIdAsync(id);
+
+        if (transactionToDelete == null)
+        {
+            return;
+        }
+
+        dbContext.Transactions.Remove(transactionToDelete);
+        await dbContext.SaveChangesAsync();
+    }
 }

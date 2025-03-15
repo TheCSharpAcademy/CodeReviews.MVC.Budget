@@ -1,0 +1,30 @@
+@model TransactionViewModel
+
+@using (Html.BeginForm("Delete", "Transactions", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    
+    <dl class="row">
+        <dt class="col-sm-6">
+            @Html.DisplayNameFor(model => model.Date)
+        </dt>
+        <dd class="col-sm-6">
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+        <dt class="col-sm-6">
+            @Html.DisplayNameFor(model => model.Amount)
+        </dt>
+        <dd class="col-sm-6">
+            @Html.DisplayFor(model => model.Amount)
+        </dd>
+        <dt class="col-sm-6">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-6">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+    
+    <button type="submit" class="btn btn-danger">Delete</button>
+}
