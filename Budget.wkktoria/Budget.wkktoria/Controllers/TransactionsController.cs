@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Budget.wkktoria.Controllers;
 
-public class TransactionsController(ITransactionService transactionService) : Controller
+public class TransactionsController(ITransactionService transactionService, ICategoryService categoryService)
+    : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -71,8 +72,9 @@ public class TransactionsController(ITransactionService transactionService) : Co
     }
 
     [HttpGet]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
+        ViewData["Categories"] = await categoryService.GetAllCategoriesAsync();
         return PartialView("_TransactionCreateForm");
     }
 
@@ -85,6 +87,7 @@ public class TransactionsController(ITransactionService transactionService) : Co
             await transactionService.CreateTransactionAsync(model);
         }
 
+        ViewData["Categories"] = await categoryService.GetAllCategoriesAsync();
         return PartialView("_TransactionCreateForm", model);
     }
 }

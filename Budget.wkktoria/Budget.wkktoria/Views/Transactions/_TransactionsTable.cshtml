@@ -3,11 +3,14 @@
 <table class="table" id="transactionsTable" data-url="@Url.Action("Index")">
     <thead>
     <tr>
-        <th class="w-50">
+        <th>
             @Html.DisplayNameFor(model => model.Date)
         </th>
         <th>
             @Html.DisplayNameFor(model => model.Amount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CategoryName)
         </th>
         <th>
             Actions
@@ -23,6 +26,18 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => transaction.Amount)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(transaction.CategoryName))
+                {
+                    <span class="badge rounded-pill text-bg-secondary">
+                        @Html.DisplayFor(modelItem => transaction.CategoryName)
+                    </span>
+                }
+                else
+                {
+                    <span>-</span>
+                }
             </td>
             <td>
                 <button class="btn btn-info" data-toggle="transaction-details-modal"

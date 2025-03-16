@@ -13,6 +13,7 @@ public class BudgetDbContext(DbContextOptions<BudgetDbContext> options) : DbCont
     {
         modelBuilder.Entity<Transaction>()
             .HasOne(t => t.Category)
-            .WithMany(c => c.Transactions);
+            .WithMany(c => c.Transactions)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

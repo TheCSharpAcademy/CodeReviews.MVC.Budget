@@ -13,7 +13,9 @@ public class TransactionRepository(BudgetDbContext dbContext) : ITransactionRepo
 
     public async Task<List<Transaction>> GetAllAsync()
     {
-        return await dbContext.Transactions.ToListAsync();
+        return await dbContext.Transactions
+            .Include(t => t.Category)
+            .ToListAsync();
     }
 
     public async Task DeleteAsync(Guid id)

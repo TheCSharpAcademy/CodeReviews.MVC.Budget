@@ -63,7 +63,8 @@ namespace Budget.wkktoria.Migrations
                 {
                     b.HasOne("Budget.wkktoria.Entities.Category", "Category")
                         .WithMany("Transactions")
-                        .HasForeignKey("CategoryName");
+                        .HasForeignKey("CategoryName")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Category");
                 });

@@ -5,7 +5,8 @@ using Budget.wkktoria.Models;
 
 namespace Budget.wkktoria.Services;
 
-public class TransactionService(ITransactionRepository transactionRepository) : ITransactionService
+public class TransactionService(ITransactionRepository transactionRepository, ICategoryRepository categoryRepository)
+    : ITransactionService
 {
     public async Task<TransactionViewModel?> GetTransactionByIdAsync(Guid id)
     {
@@ -50,7 +51,8 @@ public class TransactionService(ITransactionRepository transactionRepository) : 
             Id = transaction.Id,
             Date = transaction.Date,
             Amount = transaction.Amount,
-            Description = transaction.Description
+            Description = transaction.Description,
+            CategoryName = transaction.Category?.Name ?? string.Empty
         }).ToList();
     }
 
@@ -66,7 +68,8 @@ public class TransactionService(ITransactionRepository transactionRepository) : 
             Id = Guid.NewGuid(),
             Date = transactionCreateViewModel.Date,
             Amount = transactionCreateViewModel.Amount,
-            Description = transactionCreateViewModel.Description
+            Description = transactionCreateViewModel.Description,
+            Category = await categoryRepository.GetByNameAsync(transactionCreateViewModel.CategoryName) ?? null
         });
     }
 }

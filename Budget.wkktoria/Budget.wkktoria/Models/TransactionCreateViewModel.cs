@@ -12,4 +12,8 @@ public class TransactionCreateViewModel
     public decimal Amount { get; set; }
 
     [StringLength(100, MinimumLength = 3)] public string? Description { get; set; }
+
+    [Required]
+    [StringLength(25, MinimumLength = 1)]
+    public required string CategoryName { get; set; }
 }
