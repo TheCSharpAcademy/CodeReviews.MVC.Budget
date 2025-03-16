@@ -1,0 +1,24 @@
+@model IEnumerable<CategoryViewModel>
+
+<table class="table" id="categoriesTable" data-url="@Url.Action("Index", "Categories")">
+    <thead>
+    <tr>
+        <th class="w-75">
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var category in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => category.Name)
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

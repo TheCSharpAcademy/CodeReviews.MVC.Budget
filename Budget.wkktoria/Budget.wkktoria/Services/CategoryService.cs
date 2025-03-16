@@ -15,6 +15,15 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         });
     }
 
+    public async Task<List<CategoryViewModel>> GetAllCategoriesAsync()
+    {
+        var categories = await categoryRepository.GetAllAsync();
+        return categories.Select(category => new CategoryViewModel
+        {
+            Name = category.Name
+        }).ToList();
+    }
+
     public async Task<bool> CategoryExistsAsync(string name)
     {
         return await categoryRepository.GetByNameAsync(name) != null;

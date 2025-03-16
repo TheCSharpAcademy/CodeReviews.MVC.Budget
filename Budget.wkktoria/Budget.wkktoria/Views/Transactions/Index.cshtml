@@ -7,12 +7,11 @@
 <div class="d-flex flex-column align-items-center justify-content-center gap-2 my-4">
     <h1 class="display-4">Transactions</h1>
     <div>
-        <button class="btn btn-primary" data-toggle="transaction-create-modal" data-bs-target="#transactionCreateModal"
+        <button class="btn btn-primary" data-toggle="transaction-create-modal"
+                data-bs-target="#transactionCreateModal"
                 data-url="@Url.Action("Create", "Transactions")">Add transaction
         </button>
-        <button class="btn btn-secondary" data-toggle="category-create-modal" data-bs-target="#categoryCreateModal"
-                data-url="@Url.Action("Create", "Categories")">Create category
-        </button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-controller="Categories">View categories</a>
     </div>
 </div>
 

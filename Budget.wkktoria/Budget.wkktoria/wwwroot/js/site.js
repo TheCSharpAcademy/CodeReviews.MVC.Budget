@@ -58,11 +58,11 @@ $(function () {
 
             const isValid = newBody.find('[name="isValid"]').val() === 'True';
             if (isValid) {
-                const transactionsTableElement = $('#transactionsTable');
-                const transactionsTableUrl = transactionsTableElement.data('url')
+                const categoriesTableElement = $('#categoriesTable');
+                const categoriesTableUrl = categoriesTableElement.data('url')
 
-                $.get(transactionsTableUrl, function (table) {
-                    transactionsTableElement.replaceWith(table)
+                $.get(categoriesTableUrl, function (table) {
+                    categoriesTableElement.replaceWith(table)
                     attachEventHandlers();
                 })
 
