@@ -35,6 +35,43 @@
     })
 })
 
+$(function () {
+    const categoryCreatePlaceholderElement = $('#categoryCreateModalPlaceholder');
+    $('button[data-toggle="category-create-modal"]').click(function () {
+        let url = $(this).data('url');
+        $.get(url, function (data) {
+            categoryCreatePlaceholderElement.html(data);
+            categoryCreatePlaceholderElement.find('.modal').modal('show');
+        })
+    })
+
+    categoryCreatePlaceholderElement.on('click', '[data-save="category-create-modal"]', function (event) {
+        event.preventDefault();
+
+        const form = $(this).parents('.modal').find('form');
+        const actionUrl = form.attr('action');
+        const dataToSend = form.serialize();
+
+        $.post(actionUrl, dataToSend).done(function (data) {
+            const newBody = $('#categoryCreateModalBody', data)
+            categoryCreatePlaceholderElement.find('#categoryCreateModalBody').replaceWith(newBody);
+
+            const isValid = newBody.find('[name="isValid"]').val() === 'True';
+            if (isValid) {
+                const transactionsTableElement = $('#transactionsTable');
+                const transactionsTableUrl = transactionsTableElement.data('url')
+
+                $.get(transactionsTableUrl, function (table) {
+                    transactionsTableElement.replaceWith(table)
+                    attachEventHandlers();
+                })
+
+                categoryCreatePlaceholderElement.find('.modal').modal('hide');
+            }
+        })
+    })
+})
+
 function attachEventHandlers() {
     $('button[data-toggle="transaction-details-modal"]').click(function () {
         let url = $(this).data('url');
