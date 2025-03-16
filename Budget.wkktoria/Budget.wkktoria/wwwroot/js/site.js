@@ -1,4 +1,58 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿$(function () {
+    const transactionCreatePlaceholderElement = $('#transactionCreateModalPlaceholder');
+    $('button[data-toggle="transaction-create-modal"]').click(function () {
+        let url = $(this).data('url');
+        $.get(url, function (data) {
+            transactionCreatePlaceholderElement.html(data);
+            transactionCreatePlaceholderElement.find('.modal').modal('show');
+        })
+    })
 
-// Write your JavaScript code.
+    transactionCreatePlaceholderElement.on('click', '[data-save="transaction-create-modal"]', function (event) {
+        event.preventDefault();
+
+        const form = $(this).parents('.modal').find('form');
+        const actionUrl = form.attr('action');
+        const dataToSend = form.serialize();
+
+        $.post(actionUrl, dataToSend).done(function (data) {
+            const newBody = $('#transactionCreateModalBody', data)
+            transactionCreatePlaceholderElement.find('#transactionCreateModalBody').replaceWith(newBody);
+
+            const isValid = newBody.find('[name="isValid"]').val() === 'True';
+            if (isValid) {
+                const transactionsTableElement = $('#transactionsTable');
+                const transactionsTableUrl = transactionsTableElement.data('url')
+
+                $.get(transactionsTableUrl, function (table) {
+                    transactionsTableElement.replaceWith(table)
+                    attachEventHandlers();
+                })
+
+                transactionCreatePlaceholderElement.find('.modal').modal('hide');
+            }
+        })
+    })
+})
+
+function attachEventHandlers() {
+    $('button[data-toggle="transaction-details-modal"]').click(function () {
+        let url = $(this).data('url');
+        $.get(url, function (data) {
+            const transactionDetailsPlaceholderElement = $('#transactionDetailsModalPlaceholder');
+            transactionDetailsPlaceholderElement.html(data);
+            transactionDetailsPlaceholderElement.find('.modal').modal('show');
+        })
+    })
+
+    $('button[data-toggle="transaction-delete-modal"]').click(function () {
+        const url = $(this).data('url')
+        $.get(url, function (data) {
+            const transactionDeletePlaceholderElement = $('#transactionDeleteModalPlaceholder');
+            transactionDeletePlaceholderElement.html(data);
+            transactionDeletePlaceholderElement.find('.modal').modal('show');
+        })
+    })
+}
+
+attachEventHandlers();

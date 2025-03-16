@@ -8,6 +8,20 @@ namespace Budget.wkktoria.Controllers;
 public class TransactionsController(ITransactionService transactionService) : Controller
 {
     [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        var transactions = await transactionService.GetAllTransactionsAsync();
+
+        var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
+        if (isAjax)
+        {
+            return PartialView("_TransactionsTable", transactions);
+        }
+
+        return View(transactions);
+    }
+
+    [HttpGet]
     public async Task<PartialViewResult> GetTransactionDetails(Guid id)
     {
         var transaction = await transactionService.GetTransactionDetailsAsync(id);
@@ -30,7 +44,7 @@ public class TransactionsController(ITransactionService transactionService) : Co
             throw new NullReferenceException("No transaction found.");
         }
 
-        return PartialView("_TransactionDelete", transaction);
+        return PartialView("_TransactionDeleteForm", transaction);
     }
 
     [HttpPost]

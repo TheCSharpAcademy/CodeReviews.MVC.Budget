@@ -1,24 +1,15 @@
 using System.Diagnostics;
-using Budget.wkktoria.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 using Budget.wkktoria.Models;
 
 namespace Budget.wkktoria.Controllers;
 
-public class HomeController(ITransactionService transactionService) : Controller
+public class HomeController : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public IActionResult Index()
     {
-        var transactions = await transactionService.GetAllTransactionsAsync();
-
-        var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
-        if (isAjax)
-        {
-            return PartialView("_TransactionsTable", transactions);
-        }
-
-        return View(transactions);
+        return RedirectToAction("Index", "Transactions");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

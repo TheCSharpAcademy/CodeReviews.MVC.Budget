@@ -27,10 +27,10 @@
                         <input asp-for="Description" class="form-control"/>
                         <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
-                    <button type="submit" class="btn btn-success" id="createTransactionButton">Add</button>
                 </form>
             </div>
             <div class="modal-footer">
+                <button type="submit" class="btn btn-success" data-save="transaction-create-modal">Add</button>
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>

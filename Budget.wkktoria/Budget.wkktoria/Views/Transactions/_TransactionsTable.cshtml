@@ -1,0 +1,53 @@
+@model IEnumerable<TransactionViewModel>
+
+<table class="table" id="transactionsTable" data-url="@Url.Action("Index")">
+    <thead>
+    <tr>
+        <th class="w-50">
+            @Html.DisplayNameFor(model => model.Date)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Amount)
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var transaction in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => transaction.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => transaction.Amount)
+            </td>
+            <td>
+                <button class="btn btn-primary" data-toggle="transaction-details-modal"
+                        data-bs-target="#transactionDetailsModal"
+                        data-url="@Url.Action("GetTransactionDetails", "Transactions", new { id = transaction.Id })">
+                    View details
+                </button>
+                <button class="btn btn-warning">Edit</button>
+                <button class="btn btn-danger" data-toggle="transaction-delete-modal"
+                        data-bs-target="#transactionDeleteModal"
+                        data-url="@Url.Action("Delete", "Transactions", new { id = transaction.Id })">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    }
+    </tbody>
+    <tfoot>
+    <tr>
+        <th colspan="2">Total transactions</th>
+        <td>@Model.Count()</td>
+    </tr>
+    <tr>
+        <th colspan="2">Sum</th>
+        <td>@Model.Sum(t => t.Amount)</td>
+    </tr>
+    </tfoot>
+</table>

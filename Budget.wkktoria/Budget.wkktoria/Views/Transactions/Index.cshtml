@@ -1,0 +1,26 @@
+@model IEnumerable<TransactionViewModel>
+
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<div class="d-flex flex-column align-items-center justify-content-center my-4">
+    <h1 class="display-4">Transactions</h1>
+    <button class="btn btn-success" data-toggle="transaction-create-modal" data-bs-target="#transactionCreateModal"
+            data-url="@Url.Action("Create", "Transactions")">Add transaction
+    </button>
+</div>
+
+@{ await Html.RenderPartialAsync("_TransactionsTable", Model); }
+
+<div id="transactionCreateModalPlaceholder"></div>
+
+<div id="transactionDetailsModalPlaceholder"></div>
+
+<div id="transactionDeleteModalPlaceholder"></div>
+
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
