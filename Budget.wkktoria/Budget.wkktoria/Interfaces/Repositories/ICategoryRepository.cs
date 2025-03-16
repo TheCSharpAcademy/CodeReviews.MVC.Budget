@@ -8,5 +8,7 @@ public interface ICategoryRepository
 
     Task<List<Category>> GetAllAsync();
 
+    Task DeleteAsync(string name);
+
     Task AddAsync(Category category);
 }

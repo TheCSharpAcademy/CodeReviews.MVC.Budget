@@ -90,6 +90,15 @@ function attachEventHandlers() {
             transactionDeletePlaceholderElement.find('.modal').modal('show');
         })
     })
+
+    $('button[data-toggle="category-delete-modal"]').click(function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            const categoryDeletePlaceholderElement = $('#categoryDeleteModalPlaceholder');
+            categoryDeletePlaceholderElement.html(data);
+            categoryDeletePlaceholderElement.find('.modal').modal('show');
+        })
+    })
 }
 
 attachEventHandlers();

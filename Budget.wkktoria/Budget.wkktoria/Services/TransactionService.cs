@@ -7,7 +7,7 @@ namespace Budget.wkktoria.Services;
 
 public class TransactionService(ITransactionRepository transactionRepository) : ITransactionService
 {
-    public async Task<TransactionViewModel?> GetTransactionById(Guid id)
+    public async Task<TransactionViewModel?> GetTransactionByIdAsync(Guid id)
     {
         var transaction = await transactionRepository.GetByIdAsync(id);
 

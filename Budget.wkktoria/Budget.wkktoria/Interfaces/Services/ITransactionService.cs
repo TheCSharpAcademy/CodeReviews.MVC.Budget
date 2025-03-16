@@ -5,7 +5,7 @@ namespace Budget.wkktoria.Interfaces.Services;
 
 public interface ITransactionService
 {
-    public Task<TransactionViewModel?> GetTransactionById(Guid id);
+    public Task<TransactionViewModel?> GetTransactionByIdAsync(Guid id);
 
     public Task<TransactionDetailsViewModel?> GetTransactionDetailsAsync(Guid id);
 

@@ -7,12 +7,32 @@ namespace Budget.wkktoria.Services;
 
 public class CategoryService(ICategoryRepository categoryRepository) : ICategoryService
 {
+    public async Task DeleteCategoryAsync(Category category)
+    {
+        await categoryRepository.DeleteAsync(category.Name);
+    }
+
     public async Task CreateCategoryAsync(CategoryCreateViewModel categoryCreateViewModel)
     {
         await categoryRepository.AddAsync(new Category
         {
             Name = categoryCreateViewModel.Name,
         });
+    }
+
+    public async Task<CategoryViewModel?> GetCategoryByNameAsync(string name)
+    {
+        var category = await categoryRepository.GetByNameAsync(name);
+
+        if (category == null)
+        {
+            return null;
+        }
+
+        return new CategoryViewModel
+        {
+            Name = category.Name
+        };
     }
 
     public async Task<List<CategoryViewModel>> GetAllCategoriesAsync()

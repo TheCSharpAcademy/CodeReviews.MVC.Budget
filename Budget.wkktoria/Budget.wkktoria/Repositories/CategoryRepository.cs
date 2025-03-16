@@ -16,6 +16,19 @@ public class CategoryRepository(BudgetDbContext dbContext) : ICategoryRepository
         return await dbContext.Categories.ToListAsync();
     }
 
+    public async Task DeleteAsync(string name)
+    {
+        var categoryToDelete = await GetByNameAsync(name);
+
+        if (categoryToDelete == null)
+        {
+            return;
+        }
+
+        dbContext.Categories.Remove(categoryToDelete);
+        await dbContext.SaveChangesAsync();
+    }
+
     public async Task AddAsync(Category category)
     {
         dbContext.Categories.Add(category);

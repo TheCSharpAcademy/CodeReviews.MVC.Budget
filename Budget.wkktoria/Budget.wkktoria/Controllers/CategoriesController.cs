@@ -1,3 +1,4 @@
+using Budget.wkktoria.Entities;
 using Budget.wkktoria.Interfaces.Services;
 using Budget.wkktoria.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -10,16 +11,43 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     public async Task<IActionResult> Index()
     {
         var categories = await categoryService.GetAllCategoriesAsync();
-        
+
         var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
         if (isAjax)
         {
             return PartialView("_CategoriesTable", categories);
         }
-        
+
         return View(categories);
     }
-    
+
+    [HttpGet]
+    public async Task<PartialViewResult> Delete(string name)
+    {
+        var category = await categoryService.GetCategoryByNameAsync(name);
+
+        if (category == null)
+        {
+            throw new NullReferenceException("Category not found.");
+        }
+
+        return PartialView("_CategoryDeleteForm", category);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(CategoryViewModel model)
+    {
+        if (!await categoryService.CategoryExistsAsync(model.Name))
+        {
+            throw new NullReferenceException("Category not found.");
+        }
+
+        await categoryService.DeleteCategoryAsync(new Category { Name = model.Name });
+        
+        return RedirectToAction("Index", "Categories");
+    }
+
     [HttpGet]
     public IActionResult Create()
     {

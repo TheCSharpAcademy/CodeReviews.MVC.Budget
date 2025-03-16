@@ -37,7 +37,7 @@ public class TransactionsController(ITransactionService transactionService) : Co
     [HttpGet]
     public async Task<PartialViewResult> Delete(Guid id)
     {
-        var transaction = await transactionService.GetTransactionById(id);
+        var transaction = await transactionService.GetTransactionByIdAsync(id);
 
         if (transaction == null)
         {
@@ -51,7 +51,7 @@ public class TransactionsController(ITransactionService transactionService) : Co
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(TransactionViewModel model)
     {
-        var transactionInDb = await transactionService.GetTransactionById(model.Id);
+        var transactionInDb = await transactionService.GetTransactionByIdAsync(model.Id);
 
         if (transactionInDb == null)
         {
