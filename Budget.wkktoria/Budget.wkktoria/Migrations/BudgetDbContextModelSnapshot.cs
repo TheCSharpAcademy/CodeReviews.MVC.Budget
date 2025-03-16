@@ -22,6 +22,17 @@ namespace Budget.wkktoria.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Budget.wkktoria.Entities.Category", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasMaxLength(25)
+                        .HasColumnType("nvarchar(25)");
+
+                    b.HasKey("Name");
+
+                    b.ToTable("Categories");
+                });
+
             modelBuilder.Entity("Budget.wkktoria.Entities.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
@@ -30,6 +41,9 @@ namespace Budget.wkktoria.Migrations
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18, 2)");
+
+                    b.Property<string>("CategoryName")
+                        .HasColumnType("nvarchar(25)");
 
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
@@ -40,7 +54,23 @@ namespace Budget.wkktoria.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryName");
+
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("Budget.wkktoria.Entities.Transaction", b =>
+                {
+                    b.HasOne("Budget.wkktoria.Entities.Category", "Category")
+                        .WithMany("Transactions")
+                        .HasForeignKey("CategoryName");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Budget.wkktoria.Entities.Category", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }
