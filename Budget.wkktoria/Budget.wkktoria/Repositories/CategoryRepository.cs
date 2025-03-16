@@ -6,9 +6,14 @@ namespace Budget.wkktoria.Repositories;
 
 public class CategoryRepository(BudgetDbContext dbContext) : ICategoryRepository
 {
+    public async Task<Category?> GetByIdAsync(Guid id)
+    {
+        return await dbContext.Categories.FirstOrDefaultAsync(c => c.Id == id);
+    }
+
     public async Task<Category?> GetByNameAsync(string name)
     {
-        return await dbContext.Categories.FindAsync(name);
+        return await dbContext.Categories.FirstOrDefaultAsync(c => c.Name == name);
     }
 
     public async Task<List<Category>> GetAllAsync()
@@ -33,5 +38,14 @@ public class CategoryRepository(BudgetDbContext dbContext) : ICategoryRepository
     {
         dbContext.Categories.Add(category);
         await dbContext.SaveChangesAsync();
+    }
+
+    public async Task UpdateAsync(Category category, string newName)
+    {
+        if (await GetByNameAsync(category.Name) != null)
+        {
+            category.Name = newName;
+            await dbContext.SaveChangesAsync();
+        }
     }
 }

@@ -1,104 +1,124 @@
 ﻿$(function () {
-    const transactionCreatePlaceholderElement = $('#transactionCreateModalPlaceholder');
-    $('button[data-toggle="transaction-create-modal"]').click(function () {
-        let url = $(this).data('url');
+    $(document).on('click', 'button[data-toggle="transaction-create-modal"]', function () {
+        const url = $(this).data('url');
         $.get(url, function (data) {
-            transactionCreatePlaceholderElement.html(data);
-            transactionCreatePlaceholderElement.find('.modal').modal('show');
-        })
-    })
+            $('#transactionCreateModalPlaceholder').html(data);
+            $('#transactionCreateModal').modal('show');
+        });
+    });
 
-    transactionCreatePlaceholderElement.on('click', '[data-save="transaction-create-modal"]', function (event) {
+    $(document).on('click', 'button[data-toggle="transaction-details-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#transactionDetailsModalPlaceholder').html(data);
+            $('#transactionDetailsModal').modal('show');
+        });
+    });
+
+    $(document).on('click', 'button[data-toggle="transaction-delete-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#transactionDeleteModalPlaceholder').html(data);
+            $('#transactionDeleteModal').modal('show');
+        });
+    });
+
+    $(document).on('click', 'button[data-toggle="category-create-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#categoryCreateModalPlaceholder').html(data);
+            $('#categoryCreateModal').modal('show');
+        });
+    });
+
+    $(document).on('click', 'button[data-toggle="category-edit-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#categoryEditModalPlaceholder').html(data);
+            $('#categoryEditModal').modal('show');
+        });
+    });
+
+    $(document).on('click', 'button[data-toggle="category-delete-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#categoryDeleteModalPlaceholder').html(data);
+            $('#categoryDeleteModal').modal('show');
+        });
+    });
+
+    $('#transactionCreateModalPlaceholder').on('click', '[data-save="transaction-create-modal"]', function (event) {
         event.preventDefault();
 
-        const form = $(this).parents('.modal').find('form');
+        const form = $(this).closest('.modal').find('form');
         const actionUrl = form.attr('action');
         const dataToSend = form.serialize();
 
         $.post(actionUrl, dataToSend).done(function (data) {
-            const newBody = $('#transactionCreateModalBody', data)
-            transactionCreatePlaceholderElement.find('#transactionCreateModalBody').replaceWith(newBody);
+            const newBody = $('#transactionCreateModalBody', data);
+            $('#transactionCreateModalPlaceholder').find('#transactionCreateModalBody').replaceWith(newBody);
 
             const isValid = newBody.find('[name="isValid"]').val() === 'True';
             if (isValid) {
                 const transactionsTableElement = $('#transactionsTable');
-                const transactionsTableUrl = transactionsTableElement.data('url')
+                const transactionsTableUrl = transactionsTableElement.data('url');
 
                 $.get(transactionsTableUrl, function (table) {
-                    transactionsTableElement.replaceWith(table)
-                    attachEventHandlers();
-                })
+                    transactionsTableElement.replaceWith(table);
+                });
 
-                transactionCreatePlaceholderElement.find('.modal').modal('hide');
+                $('#transactionCreateModal').modal('hide');
             }
-        })
-    })
-})
+        });
+    });
 
-$(function () {
-    const categoryCreatePlaceholderElement = $('#categoryCreateModalPlaceholder');
-    $('button[data-toggle="category-create-modal"]').click(function () {
-        let url = $(this).data('url');
-        $.get(url, function (data) {
-            categoryCreatePlaceholderElement.html(data);
-            categoryCreatePlaceholderElement.find('.modal').modal('show');
-        })
-    })
-
-    categoryCreatePlaceholderElement.on('click', '[data-save="category-create-modal"]', function (event) {
+    $('#categoryCreateModalPlaceholder').on('click', '[data-save="category-create-modal"]', function (event) {
         event.preventDefault();
 
-        const form = $(this).parents('.modal').find('form');
+        const form = $(this).closest('.modal').find('form');
         const actionUrl = form.attr('action');
         const dataToSend = form.serialize();
 
         $.post(actionUrl, dataToSend).done(function (data) {
-            const newBody = $('#categoryCreateModalBody', data)
-            categoryCreatePlaceholderElement.find('#categoryCreateModalBody').replaceWith(newBody);
+            const newBody = $('#categoryCreateModalBody', data);
+            $('#categoryCreateModalPlaceholder').find('#categoryCreateModalBody').replaceWith(newBody);
 
             const isValid = newBody.find('[name="isValid"]').val() === 'True';
             if (isValid) {
                 const categoriesTableElement = $('#categoriesTable');
-                const categoriesTableUrl = categoriesTableElement.data('url')
+                const categoriesTableUrl = categoriesTableElement.data('url');
 
                 $.get(categoriesTableUrl, function (table) {
-                    categoriesTableElement.replaceWith(table)
-                    attachEventHandlers();
-                })
+                    categoriesTableElement.replaceWith(table);
+                });
 
-                categoryCreatePlaceholderElement.find('.modal').modal('hide');
+                $('#categoryCreateModal').modal('hide');
             }
-        })
-    })
-})
+        });
+    });
 
-function attachEventHandlers() {
-    $('button[data-toggle="transaction-details-modal"]').click(function () {
-        let url = $(this).data('url');
-        $.get(url, function (data) {
-            const transactionDetailsPlaceholderElement = $('#transactionDetailsModalPlaceholder');
-            transactionDetailsPlaceholderElement.html(data);
-            transactionDetailsPlaceholderElement.find('.modal').modal('show');
-        })
-    })
+    $('#categoryEditModalPlaceholder').on('click', '[data-save="category-edit-modal"]', function (event) {
+        event.preventDefault();
 
-    $('button[data-toggle="transaction-delete-modal"]').click(function () {
-        const url = $(this).data('url')
-        $.get(url, function (data) {
-            const transactionDeletePlaceholderElement = $('#transactionDeleteModalPlaceholder');
-            transactionDeletePlaceholderElement.html(data);
-            transactionDeletePlaceholderElement.find('.modal').modal('show');
-        })
-    })
+        const form = $(this).closest('.modal').find('form');
+        const actionUrl = form.attr('action');
+        const dataToSend = form.serialize();
 
-    $('button[data-toggle="category-delete-modal"]').click(function () {
-        const url = $(this).data('url');
-        $.get(url, function (data) {
-            const categoryDeletePlaceholderElement = $('#categoryDeleteModalPlaceholder');
-            categoryDeletePlaceholderElement.html(data);
-            categoryDeletePlaceholderElement.find('.modal').modal('show');
-        })
-    })
-}
+        $.post(actionUrl, dataToSend).done(function (data) {
+            const newBody = $('#categoryEditModalBody', data);
+            $('#categoryEditModalPlaceholder').find('#categoryEditModalBody').replaceWith(newBody);
 
-attachEventHandlers();
+            const isValid = newBody.find('[name="isValid"]').val() === 'True';
+            if (isValid) {
+                const categoriesTableElement = $('#categoriesTable');
+                const categoriesTableUrl = categoriesTableElement.data('url');
+
+                $.get(categoriesTableUrl, function (table) {
+                    categoriesTableElement.replaceWith(table);
+                });
+
+                $('#categoryEditModal').modal('hide');
+            }
+        });
+    });
+});

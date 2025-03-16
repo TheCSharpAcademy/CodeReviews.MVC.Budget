@@ -19,6 +19,11 @@
                 @Html.DisplayFor(modelItem => category.Name)
             </td>
             <td>
+                <button class="btn btn-warning" data-toggle="category-edit-modal"
+                        data-bs-target="#categoryEditModal"
+                        data-url="@Url.Action("Edit", "Categories", new { id = category.Id })">
+                    Edit
+                </button>
                 <button class="btn btn-danger" data-toggle="category-delete-modal" data-bs-target="#categoryDeleteModal"
                         data-url="@Url.Action("Delete", "Categories", new { name = category.Name })">Delete
                 </button>

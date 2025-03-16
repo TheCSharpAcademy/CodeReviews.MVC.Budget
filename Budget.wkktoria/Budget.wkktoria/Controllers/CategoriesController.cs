@@ -44,7 +44,7 @@ public class CategoriesController(ICategoryService categoryService) : Controller
         }
 
         await categoryService.DeleteCategoryAsync(new Category { Name = model.Name });
-        
+
         return RedirectToAction("Index", "Categories");
     }
 
@@ -71,5 +71,38 @@ public class CategoriesController(ICategoryService categoryService) : Controller
         }
 
         return PartialView("_CategoryCreateForm", model);
+    }
+
+    [HttpGet]
+    public async Task<PartialViewResult> Edit(Guid id)
+    {
+        var category = await categoryService.GetCategoryByIdAsync(id);
+
+        if (category == null)
+        {
+            throw new NullReferenceException("Category not found.");
+        }
+
+        return PartialView("_CategoryEditForm",
+            new CategoryEditViewModel { Id = category.Id, Name = category.Name });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(CategoryEditViewModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            if (await categoryService.CategoryExistsAsync(model.Name))
+            {
+                ModelState.AddModelError(nameof(model.Name), "Category already exists.");
+            }
+            else
+            {
+                await categoryService.EditCategoryAsync(model);
+            }
+        }
+
+        return PartialView("_CategoryEditForm", model);
     }
 }

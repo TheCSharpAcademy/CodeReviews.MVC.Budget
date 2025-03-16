@@ -20,6 +20,22 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         });
     }
 
+    public async Task<CategoryViewModel?> GetCategoryByIdAsync(Guid id)
+    {
+        var category = await categoryRepository.GetByIdAsync(id);
+
+        if (category == null)
+        {
+            return null;
+        }
+
+        return new CategoryViewModel
+        {
+            Id = category.Id,
+            Name = category.Name,
+        };
+    }
+
     public async Task<CategoryViewModel?> GetCategoryByNameAsync(string name)
     {
         var category = await categoryRepository.GetByNameAsync(name);
@@ -31,6 +47,7 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
 
         return new CategoryViewModel
         {
+            Id = category.Id,
             Name = category.Name
         };
     }
@@ -40,6 +57,7 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         var categories = await categoryRepository.GetAllAsync();
         return categories.Select(category => new CategoryViewModel
         {
+            Id = category.Id,
             Name = category.Name
         }).ToList();
     }
@@ -47,5 +65,18 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
     public async Task<bool> CategoryExistsAsync(string name)
     {
         return await categoryRepository.GetByNameAsync(name) != null;
+    }
+
+    public async Task EditCategoryAsync(CategoryEditViewModel categoryEditViewModel)
+    {
+        var categoryInDb = await categoryRepository
+            .GetByIdAsync(categoryEditViewModel.Id);
+
+        if (categoryInDb == null)
+        {
+            return;
+        }
+
+        await categoryRepository.UpdateAsync(categoryInDb, categoryEditViewModel.Name);
     }
 }
