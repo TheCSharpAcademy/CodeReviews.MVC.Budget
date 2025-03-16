@@ -28,6 +28,7 @@
                         <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
+                        <label asp-for="CategoryName" class="form-label"></label>
                         <select asp-for="CategoryName" class="form-select">
                             <option value="" selected="">Select category</option>
                             @foreach (var category in (ViewData["Categories"] as IEnumerable<CategoryViewModel>)!)

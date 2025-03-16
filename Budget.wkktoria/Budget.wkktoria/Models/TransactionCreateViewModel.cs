@@ -13,6 +13,7 @@ public class TransactionCreateViewModel
 
     [StringLength(100, MinimumLength = 3)] public string? Description { get; set; }
 
+    [Display(Name = "Category")]
     [Required]
     [StringLength(25, MinimumLength = 1)]
     public required string CategoryName { get; set; }
