@@ -20,7 +20,7 @@
 
 <div class="my-4">
     <form asp-action="Index" asp-controller="Transactions" method="get">
-        <div class="input-group">
+        <div class="input-group mb-3">
             <div class="form-floating">
                 <input class="form-control" id="transactionName" name="transactionName" placeholder="Password">
                 <label for="transactionName">Transaction name</label>
@@ -30,6 +30,21 @@
                     <span class="text-dark">Search</span>
                 </button>
             </span>
+        </div>
+        <div class="d-flex align-items-center justify-content-center">
+            <div class="mb-3 w-75">
+                <label class="form-label" for="selectValue">Filter value</label>
+                <input class="form-control" id="selectValue" name="selectValue"/>
+            </div>
+            <div class="mb-3 w-25">
+                <label for="selectOption" class="form-label">Filter option</label>
+                <select class="form-select" id="selectOption" name="selectOption">
+                    <option value="" selected="">Select an option</option>
+                    <option value="Category">Category</option>
+                    <option value="Date">Date</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline-secondary mt-3">Filter</button>
         </div>
     </form>
 </div>

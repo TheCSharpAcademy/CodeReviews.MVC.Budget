@@ -9,7 +9,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
     : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(string transactionName)
+    public async Task<IActionResult> Index(string transactionName, string selectOption, string selectValue)
     {
         var transactions = await transactionService.GetAllTransactionsAsync();
 
@@ -17,6 +17,16 @@ public class TransactionsController(ITransactionService transactionService, ICat
         {
             transactions = transactions.Where(t => t.Name.ToLower().Contains(transactionName.ToLower()))
                 .ToList();
+        }
+
+        if (!string.IsNullOrEmpty(selectOption) && !string.IsNullOrEmpty(selectValue))
+        {
+            transactions = selectOption switch
+            {
+                "Category" => transactions.Where(t => t.CategoryName!.ToLower() == selectValue).ToList(),
+                "Date" => transactions.Where(t => t.Date.ToShortDateString() == selectValue).ToList(),
+                _ => transactions
+            };
         }
 
         var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
