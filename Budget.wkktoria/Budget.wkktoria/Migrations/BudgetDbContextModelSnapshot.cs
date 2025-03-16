@@ -31,6 +31,40 @@ namespace Budget.wkktoria.Migrations
                     b.HasKey("Name");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Name = "Housing"
+                        },
+                        new
+                        {
+                            Name = "Transportation"
+                        },
+                        new
+                        {
+                            Name = "Food"
+                        },
+                        new
+                        {
+                            Name = "Utilities"
+                        },
+                        new
+                        {
+                            Name = "Healthcare"
+                        },
+                        new
+                        {
+                            Name = "Debt Payments"
+                        },
+                        new
+                        {
+                            Name = "Savings"
+                        },
+                        new
+                        {
+                            Name = "Entertainment"
+                        });
                 });
 
             modelBuilder.Entity("Budget.wkktoria.Entities.Transaction", b =>
