@@ -9,9 +9,15 @@ public class TransactionsController(ITransactionService transactionService, ICat
     : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string transactionName)
     {
         var transactions = await transactionService.GetAllTransactionsAsync();
+
+        if (!string.IsNullOrEmpty(transactionName))
+        {
+            transactions = transactions.Where(t => t.Name.ToLower().Contains(transactionName.ToLower()))
+                .ToList();
+        }
 
         var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
         if (isAjax)

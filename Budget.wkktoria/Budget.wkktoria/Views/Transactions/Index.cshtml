@@ -18,6 +18,22 @@
     </div>
 </div>
 
+<div class="my-4">
+    <form asp-action="Index" asp-controller="Transactions" method="get">
+        <div class="input-group">
+            <div class="form-floating">
+                <input class="form-control" id="transactionName" name="transactionName" placeholder="Password">
+                <label for="transactionName">Transaction name</label>
+            </div>
+            <span class="input-group-text">
+                <button type="submit" class="btn" style="background-color: transparent;">
+                    <span class="text-dark">Search</span>
+                </button>
+            </span>
+        </div>
+    </form>
+</div>
+
 @{ await Html.RenderPartialAsync("_TransactionsTable", Model); }
 
 <div id="transactionCreateModalPlaceholder"></div>
