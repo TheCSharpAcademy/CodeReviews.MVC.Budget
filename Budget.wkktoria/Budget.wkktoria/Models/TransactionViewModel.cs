@@ -6,6 +6,8 @@ public class TransactionViewModel
 {
     public Guid Id { get; set; }
 
+    public required string Name { get; set; }
+
     public DateOnly Date { get; set; }
 
     public decimal Amount { get; set; }

@@ -20,6 +20,7 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
         return new TransactionViewModel
         {
             Id = transaction.Id,
+            Name = transaction.Name,
             Date = transaction.Date,
             Amount = transaction.Amount,
             Description = transaction.Description,
@@ -38,6 +39,7 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
 
         return new TransactionDetailsViewModel
         {
+            Name = transaction.Name,
             Date = transaction.Date,
             Amount = transaction.Amount,
             Description = transaction.Description
@@ -50,6 +52,7 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
         return transactions.Select(transaction => new TransactionViewModel
         {
             Id = transaction.Id,
+            Name = transaction.Name,
             Date = transaction.Date,
             Amount = transaction.Amount,
             Description = transaction.Description,
@@ -67,6 +70,7 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
         await transactionRepository.AddAsync(new Transaction
         {
             Id = Guid.NewGuid(),
+            Name = transactionCreateViewModel.Name,
             Date = transactionCreateViewModel.Date,
             Amount = transactionCreateViewModel.Amount,
             Description = transactionCreateViewModel.Description,
@@ -83,6 +87,7 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
             return;
         }
 
+        transactionInDb.Name = transactionEditViewModel.Name;
         transactionInDb.Amount = transactionEditViewModel.Amount;
         transactionInDb.Description = transactionEditViewModel.Description;
         transactionInDb.Date = transactionEditViewModel.Date;

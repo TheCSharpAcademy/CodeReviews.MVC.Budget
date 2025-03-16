@@ -4,6 +4,8 @@ namespace Budget.wkktoria.Models;
 
 public class TransactionDetailsViewModel
 {
+    public required string Name { get; set; }
+    
     [Display(Name = "Date of transaction")]
     public DateOnly Date { get; set; }
 

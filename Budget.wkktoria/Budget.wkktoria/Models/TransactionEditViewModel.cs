@@ -6,6 +6,10 @@ public class TransactionEditViewModel
 {
     public Guid Id { get; set; }
 
+    [Required]
+    [StringLength(25, MinimumLength = 3)]
+    public required string Name { get; set; }
+
     [Required] [DataType(DataType.Date)] public DateOnly Date { get; set; }
 
     [Required]

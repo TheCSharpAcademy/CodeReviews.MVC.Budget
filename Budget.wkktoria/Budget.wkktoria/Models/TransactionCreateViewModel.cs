@@ -4,6 +4,10 @@ namespace Budget.wkktoria.Models;
 
 public class TransactionCreateViewModel
 {
+    [Required]
+    [StringLength(25, MinimumLength = 3)]
+    public required string Name { get; set; }
+
     [Required] [DataType(DataType.Date)] public DateOnly Date { get; set; }
 
     [Required]

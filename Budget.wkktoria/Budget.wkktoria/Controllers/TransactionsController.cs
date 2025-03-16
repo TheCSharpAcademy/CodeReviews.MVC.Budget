@@ -62,6 +62,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
         var transactionToDelete = new Transaction
         {
             Id = transactionInDb.Id,
+            Name = transactionInDb.Name,
             Amount = transactionInDb.Amount,
             Description = transactionInDb.Description,
             Date = transactionInDb.Date
@@ -105,6 +106,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
         return PartialView("_TransactionEditForm", new TransactionEditViewModel
         {
             Id = transaction.Id,
+            Name = transaction.Name,
             Amount = transaction.Amount,
             Description = transaction.Description,
             Date = transaction.Date,
