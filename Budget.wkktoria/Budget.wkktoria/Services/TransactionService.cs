@@ -22,7 +22,8 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
             Id = transaction.Id,
             Date = transaction.Date,
             Amount = transaction.Amount,
-            Description = transaction.Description
+            Description = transaction.Description,
+            CategoryName = transaction.Category?.Name
         };
     }
 
@@ -71,5 +72,22 @@ public class TransactionService(ITransactionRepository transactionRepository, IC
             Description = transactionCreateViewModel.Description,
             Category = await categoryRepository.GetByNameAsync(transactionCreateViewModel.CategoryName) ?? null
         });
+    }
+
+    public async Task EditTransactionAsync(TransactionEditViewModel transactionEditViewModel)
+    {
+        var transactionInDb = await transactionRepository.GetByIdAsync(transactionEditViewModel.Id);
+
+        if (transactionInDb == null)
+        {
+            return;
+        }
+
+        transactionInDb.Amount = transactionEditViewModel.Amount;
+        transactionInDb.Description = transactionEditViewModel.Description;
+        transactionInDb.Date = transactionEditViewModel.Date;
+        transactionInDb.Category = await categoryRepository.GetByNameAsync(transactionEditViewModel.CategoryName);
+
+        await transactionRepository.UpdateAsync(transactionInDb);
     }
 }

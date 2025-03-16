@@ -15,6 +15,14 @@
         });
     });
 
+    $(document).on('click', 'button[data-toggle="transaction-edit-modal"]', function () {
+        const url = $(this).data('url');
+        $.get(url, function (data) {
+            $('#transactionEditModalPlaceholder').html(data);
+            $('#transactionEditModal').modal('show');
+        });
+    });
+
     $(document).on('click', 'button[data-toggle="transaction-delete-modal"]', function () {
         const url = $(this).data('url');
         $.get(url, function (data) {
@@ -68,6 +76,31 @@
                 });
 
                 $('#transactionCreateModal').modal('hide');
+            }
+        });
+    });
+
+    $('#transactionEditModalPlaceholder').on('click', '[data-save="transaction-edit-modal"]', function (event) {
+        event.preventDefault();
+
+        const form = $(this).closest('.modal').find('form');
+        const actionUrl = form.attr('action');
+        const dataToSend = form.serialize();
+
+        $.post(actionUrl, dataToSend).done(function (data) {
+            const newBody = $('#transactionEditModalBody', data);
+            $('#transactionEditModalPlaceholder').find('#transactionEditModalBody').replaceWith(newBody);
+
+            const isValid = newBody.find('[name="isValid"]').val() === 'True';
+            if (isValid) {
+                const transactionsTableElement = $('#transactionsTable');
+                const transactionsTableUrl = transactionsTableElement.data('url');
+
+                $.get(transactionsTableUrl, function (table) {
+                    transactionsTableElement.replaceWith(table);
+                });
+
+                $('#transactionEditModal').modal('hide');
             }
         });
     });

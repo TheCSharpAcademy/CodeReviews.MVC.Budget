@@ -11,4 +11,6 @@ public interface ITransactionRepository
     Task DeleteAsync(Guid id);
 
     Task AddAsync(Transaction transaction);
+
+    Task UpdateAsync(Transaction transaction);
 }

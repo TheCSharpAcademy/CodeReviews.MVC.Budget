@@ -90,4 +90,38 @@ public class TransactionsController(ITransactionService transactionService, ICat
         ViewData["Categories"] = await categoryService.GetAllCategoriesAsync();
         return PartialView("_TransactionCreateForm", model);
     }
+
+    [HttpGet]
+    public async Task<PartialViewResult> Edit(Guid id)
+    {
+        var transaction = await transactionService.GetTransactionByIdAsync(id);
+
+        if (transaction == null)
+        {
+            throw new NullReferenceException("No transaction found.");
+        }
+
+        ViewData["Categories"] = await categoryService.GetAllCategoriesAsync();
+        return PartialView("_TransactionEditForm", new TransactionEditViewModel
+        {
+            Id = transaction.Id,
+            Amount = transaction.Amount,
+            Description = transaction.Description,
+            Date = transaction.Date,
+            CategoryName = transaction.CategoryName ?? string.Empty
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(TransactionEditViewModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            await transactionService.EditTransactionAsync(model);
+        }
+
+        ViewData["Categories"] = await categoryService.GetAllCategoriesAsync();
+        return PartialView("_TransactionEditForm", model);
+    }
 }

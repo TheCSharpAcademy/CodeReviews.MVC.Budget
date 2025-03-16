@@ -14,4 +14,6 @@ public interface ITransactionService
     public Task DeleteTransactionAsync(Transaction transaction);
 
     public Task CreateTransactionAsync(TransactionCreateViewModel transactionCreateViewModel);
+    
+    public Task EditTransactionAsync(TransactionEditViewModel transactionEditViewModel);
 }

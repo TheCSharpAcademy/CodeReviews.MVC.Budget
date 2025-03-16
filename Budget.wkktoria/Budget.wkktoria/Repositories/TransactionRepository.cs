@@ -8,7 +8,9 @@ public class TransactionRepository(BudgetDbContext dbContext) : ITransactionRepo
 {
     public async Task<Transaction?> GetByIdAsync(Guid id)
     {
-        return await dbContext.Transactions.FindAsync(id);
+        return await dbContext.Transactions
+            .Include(t => t.Category)
+            .SingleOrDefaultAsync(t => t.Id == id);
     }
 
     public async Task<List<Transaction>> GetAllAsync()
@@ -34,6 +36,12 @@ public class TransactionRepository(BudgetDbContext dbContext) : ITransactionRepo
     public async Task AddAsync(Transaction transaction)
     {
         dbContext.Transactions.Add(transaction);
+        await dbContext.SaveChangesAsync();
+    }
+
+    public async Task UpdateAsync(Transaction transaction)
+    {
+        dbContext.Transactions.Update(transaction);
         await dbContext.SaveChangesAsync();
     }
 }

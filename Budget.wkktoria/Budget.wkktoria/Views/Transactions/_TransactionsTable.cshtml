@@ -38,7 +38,11 @@
                         data-url="@Url.Action("GetTransactionDetails", "Transactions", new { id = transaction.Id })">
                     View details
                 </button>
-                <button class="btn btn-warning">Edit</button>
+                <button class="btn btn-warning" data-toggle="transaction-edit-modal"
+                        data-bs-target="#transactionEditModal"
+                        data-url="@Url.Action("Edit", "Transactions", new { id = transaction.Id })">
+                    Edit
+                </button>
                 <button class="btn btn-danger" data-toggle="transaction-delete-modal"
                         data-bs-target="#transactionDeleteModal"
                         data-url="@Url.Action("Delete", "Transactions", new { id = transaction.Id })">
