@@ -1,71 +1,91 @@
-@model IEnumerable<TransactionViewModel>
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<TransactionViewModel>
 
-<table class="table" id="transactionsTable" data-url="@Url.Action("Index")">
-    <thead>
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Date)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Amount)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.CategoryName)
-        </th>
-        <th>
-            Actions
-        </th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach (var transaction in Model)
+<div id="transactionsContainer" data-url="@Url.Action("Index", "Transactions")">
+    @if (Model.Count > 0)
     {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => transaction.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => transaction.Date)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => transaction.Amount)
-            </td>
-            <td>
+        <table class="table">
+            <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Date)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].Amount)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model[0].CategoryName)
+                </th>
+                <th>
+                    Actions
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var transaction in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => transaction.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => transaction.Date)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => transaction.Amount)
+                    </td>
+                    <td>
                 <span class="badge rounded-pill text-bg-secondary">
                     @Html.DisplayFor(modelItem => transaction.CategoryName)
                 </span>
-            </td>
-            <td>
-                <button class="btn btn-info" data-toggle="transaction-details-modal"
-                        data-bs-target="#transactionDetailsModal"
-                        data-url="@Url.Action("GetTransactionDetails", "Transactions", new { id = transaction.Id })">
-                    View details
-                </button>
-                <button class="btn btn-warning" data-toggle="transaction-edit-modal"
-                        data-bs-target="#transactionEditModal"
-                        data-url="@Url.Action("Edit", "Transactions", new { id = transaction.Id })">
-                    Edit
-                </button>
-                <button class="btn btn-danger" data-toggle="transaction-delete-modal"
-                        data-bs-target="#transactionDeleteModal"
-                        data-url="@Url.Action("Delete", "Transactions", new { id = transaction.Id })">
-                    Delete
-                </button>
-            </td>
-        </tr>
+                    </td>
+                    <td>
+                        <button class="btn btn-info" data-toggle="transaction-details-modal"
+                                data-bs-target="#transactionDetailsModal"
+                                data-url="@Url.Action("GetTransactionDetails", "Transactions", new { id = transaction.Id })">
+                            View details
+                        </button>
+                        <button class="btn btn-warning" data-toggle="transaction-edit-modal"
+                                data-bs-target="#transactionEditModal"
+                                data-url="@Url.Action("Edit", "Transactions", new { id = transaction.Id })">
+                            Edit
+                        </button>
+                        <button class="btn btn-danger" data-toggle="transaction-delete-modal"
+                                data-bs-target="#transactionDeleteModal"
+                                data-url="@Url.Action("Delete", "Transactions", new { id = transaction.Id })">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+            <tfoot>
+            <tr>
+                <th colspan="4">Total transactions</th>
+                <td>@Model.Count()</td>
+            </tr>
+            <tr>
+                <th colspan="4">Sum</th>
+                <td>@Model.Sum(t => t.Amount)</td>
+            </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-center">
+            <p>Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) of @Model.PageCount</p>
+            <div class="d-flex flex-row justify-content-center align-items-center">
+                @Html.PagedListPager(Model, page => Url.Action("Index", "Transactions", new
+                {
+                    transactionName = ViewBag.CurrentTransactionName, selectOption = ViewBag.CurrentSelectOption, selectValue = ViewBag.CurrentSelectValue, page
+                }))
+            </div>
+        </div>
     }
-    </tbody>
-    <tfoot>
-    <tr>
-        <th colspan="4">Total transactions</th>
-        <td>@Model.Count()</td>
-    </tr>
-    <tr>
-        <th colspan="4">Sum</th>
-        <td>@Model.Sum(t => t.Amount)</td>
-    </tr>
-    </tfoot>
-</table>
+    else
+    {
+        <p class="text-center">There are no transactions.</p>
+    }
+</div>

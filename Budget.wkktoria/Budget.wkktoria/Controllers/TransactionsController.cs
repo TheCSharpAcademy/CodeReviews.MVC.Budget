@@ -2,6 +2,7 @@ using Budget.wkktoria.Entities;
 using Budget.wkktoria.Interfaces.Services;
 using Budget.wkktoria.Models;
 using Microsoft.AspNetCore.Mvc;
+using X.PagedList.Extensions;
 
 namespace Budget.wkktoria.Controllers;
 
@@ -9,7 +10,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
     : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(string transactionName, string selectOption, string selectValue)
+    public async Task<IActionResult> Index(string transactionName, string selectOption, string selectValue, int? page)
     {
         var transactions = await transactionService.GetAllTransactionsAsync();
 
@@ -17,6 +18,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
         {
             transactions = transactions.Where(t => t.Name.ToLower().Contains(transactionName.ToLower()))
                 .ToList();
+            ViewBag.CurrentTransactionName = transactionName;
         }
 
         if (!string.IsNullOrEmpty(selectOption) && !string.IsNullOrEmpty(selectValue))
@@ -27,15 +29,20 @@ public class TransactionsController(ITransactionService transactionService, ICat
                 "Date" => transactions.Where(t => t.Date.ToShortDateString() == selectValue).ToList(),
                 _ => transactions
             };
+            ViewBag.CurrentSelectOption = selectOption;
+            ViewBag.CurrentSelectValue = selectValue;
         }
+
+        const int pageSize = 10;
+        var pageNumber = page ?? 1;
 
         var isAjax = Request.Headers.XRequestedWith == "XMLHttpRequest";
         if (isAjax)
         {
-            return PartialView("_TransactionsTable", transactions);
+            return PartialView("_TransactionsTable", transactions.ToPagedList(pageNumber, pageSize));
         }
-
-        return View(transactions);
+        
+        return View(transactions.ToPagedList(pageNumber, pageSize));
     }
 
     [HttpGet]
@@ -85,7 +92,7 @@ public class TransactionsController(ITransactionService transactionService, ICat
         };
         await transactionService.DeleteTransactionAsync(transactionToDelete);
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index");
     }
 
     [HttpGet]

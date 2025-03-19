@@ -1,4 +1,4 @@
-@model IEnumerable<TransactionViewModel>
+@model X.PagedList.IPagedList<TransactionViewModel>
 
 @{
     ViewData["Title"] = "Transactions";
@@ -39,7 +39,7 @@
             <div class="mb-3 w-25">
                 <label for="selectOption" class="form-label">Filter option</label>
                 <select class="form-select" id="selectOption" name="selectOption">
-                    <option value="" selected="">Select an option</option>
+                    <option value="" selected>Select an option</option>
                     <option value="Category">Category</option>
                     <option value="Date">Date</option>
                 </select>

@@ -68,11 +68,11 @@
 
             const isValid = newBody.find('[name="isValid"]').val() === 'True';
             if (isValid) {
-                const transactionsTableElement = $('#transactionsTable');
-                const transactionsTableUrl = transactionsTableElement.data('url');
+                const transactionsContainerElement = $('#transactionsContainer');
+                const transactionsContainerUrl = transactionsContainerElement.data('url');
 
-                $.get(transactionsTableUrl, function (table) {
-                    transactionsTableElement.replaceWith(table);
+                $.get(transactionsContainerUrl, function (table) {
+                    transactionsContainerElement.replaceWith(table);
                 });
 
                 $('#transactionCreateModal').modal('hide');
