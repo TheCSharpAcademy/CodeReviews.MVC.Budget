@@ -1,0 +1,324 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #1d5bbf 0%, #0d3a7d 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 16px;
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section:: before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+    @@keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+    }
+
+    .cta-btn {
+        background: #fff;
+        color: #1d5bbf;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: #0d3a7d;
+        }
+
+    .secondary-btn {
+        background: transparent;
+        border: 2px solid white;
+        color: white;
+        margin-left: 1rem;
+    }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #1d5bbf;
+        }
+
+    .feature-card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 1px solid #e8ecf1;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(29,91,191,0.15);
+        }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+    }
+
+    .feature-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1d5bbf;
+        margin-bottom: 0.75rem;
+    }
+
+    . feature-desc {
+        color: #5a6a7a;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    .stats-section {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin: 3rem 0;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1d5bbf;
+        display: block;
+    }
+
+    .stat-label {
+        color: #6b7c93;
+        font-size: 0.95rem;
+        margin-top: 0.5rem;
+    }
+
+    .getting-started {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+        border-radius: 12px;
+        padding: 3rem;
+        text-align: center;
+        margin-top: 3rem;
+    }
+
+        .getting-started h3 {
+            color: #1d5bbf;
+            margin-bottom: 1rem;
+        }
+
+        .getting-started p {
+            color: #5a6a7a;
+            margin-bottom: 1.5rem;
+        }
+
+    .step-indicator {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        background: #1d5bbf;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    .step-text {
+        color: #294264;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+
+        .secondary-btn {
+            margin-left: 0;
+            margin-top: 1rem;
+            display: block;
+        }
+
+        .step-indicator {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">💰 Budget Tracker</h1>
+        <p class="hero-subtitle">
+            Take control of your personal finances with ease.  Track income, manage expenses,
+            and visualize your spending habits—all in one powerful, intuitive platform.
+        </p>
+        <a href="/transaction" class="cta-btn">Get Started Free</a>
+        <a href="/category" class="cta-btn secondary-btn">Manage Categories</a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h4 class="feature-title">Smart Tracking</h4>
+            <p class="feature-desc">Automatically categorize and track all your income and expenses in real-time.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+            <div class="feature-icon">🏷️</div>
+            <h4 class="feature-title">Custom Categories</h4>
+            <p class="feature-desc">Create unlimited categories to organize spending exactly the way you want.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h4 class="feature-title">Visual Reports</h4>
+            <p class="feature-desc">Beautiful charts and summaries to understand your financial patterns at a glance.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h4 class="feature-title">Stay On Track</h4>
+            <p class="feature-desc">Get insights and recommendations to help you reach your financial goals faster.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="row">
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">∞</span>
+                <p class="stat-label">Unlimited Transactions</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <p class="stat-label">Free to Use</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <p class="stat-label">Always Available</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">🔒</span>
+                <p class="stat-label">Secure & Private</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Getting Started Section -->
+<div class="getting-started">
+    <h3>Ready to Take Control of Your Finances?</h3>
+    <p>Getting started is easy—just follow these simple steps:</p>
+    <div class="step-indicator">
+        <div class="step">
+            <div class="step-number">1</div>
+            <span class="step-text">Create Categories</span>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <span class="step-text">Add Transactions</span>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <span class="step-text">Track Progress</span>
+        </div>
+    </div>
+    <a href="/transaction/" class="cta-btn" style="background: #1d5bbf; color: white;">
+        Add Your First Transaction
+    </a>
+</div>

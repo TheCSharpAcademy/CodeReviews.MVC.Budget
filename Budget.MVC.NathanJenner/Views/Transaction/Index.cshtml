@@ -1,0 +1,571 @@
+﻿@model Budget.MVC.NathanJenner.Models.TransactionViewModel
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #1d5bbf 0%, #0d3a7d 100%);
+        color: white;
+        padding: 2. 5rem 2rem;
+        border-radius: 16px;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+    .page-header-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    . page-subtitle {
+        opacity: 0.9;
+        margin: 0.5rem 0 0 0;
+        font-size: 1rem;
+    }
+
+    .btn-add {
+        background: white;
+        color: #1d5bbf;
+        padding: 0.85rem 1.75rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            color: #0d3a7d;
+        }
+
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid #e8ecf1;
+    }
+
+    .table-modern {
+        margin: 0;
+        border: none;
+    }
+
+        .table-modern thead {
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f4f8 100%);
+        }
+
+            .table-modern thead th {
+                border: none;
+                padding: 1. 25rem 1.5rem;
+                font-weight: 600;
+                color: #1d5bbf;
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                letter-spacing: 0.5px;
+            }
+
+        . table-modern tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+            .table-modern tbody tr:hover {
+                background: #f8fafc;
+            }
+
+            .table-modern tbody tr:last-child {
+                border-bottom: none;
+            }
+
+        .table-modern tbody td {
+            padding: 1.25rem 1.5rem;
+            vertical-align: middle;
+            border: none;
+            color: #3a4a5c;
+        }
+
+    .transaction-name {
+        font-weight: 600;
+        color: #294264;
+    }
+
+    .amount-positive {
+        color: #22a559;
+        font-weight: 600;
+    }
+
+    .amount-negative {
+        color: #e74c3c;
+        font-weight: 600;
+    }
+
+    .category-badge {
+        background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+        color: #1d5bbf;
+        padding: 0.4rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .date-text {
+        color: #6b7c93;
+        font-size: 0.9rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-action {
+        padding: 0.5rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    . btn-edit {
+        background: #e8f0fe;
+        color: #1d5bbf;
+    }
+
+        .btn-edit:hover {
+            background: #1d5bbf;
+            color: white;
+        }
+
+    .btn-details {
+        background: #f0f4f8;
+        color: #5a6a7a;
+    }
+
+        .btn-details:hover {
+            background: #5a6a7a;
+            color: white;
+        }
+
+    .btn-delete {
+        background: #fde8e8;
+        color: #e74c3c;
+    }
+
+        .btn-delete:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #6b7c93;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    .empty-state h3 {
+        color: #294264;
+        margin-bottom: 0.5rem;
+    }
+
+    .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .summary-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        border: 1px solid #e8ecf1;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .summary-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+        .summary-icon. income {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .summary-icon. expense {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+
+        .summary-icon.total {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+        }
+
+    .summary-info h4 {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #6b7c93;
+        font-weight: 500;
+    }
+
+    .summary-info p {
+        margin: 0.25rem 0 0 0;
+        font-size: 1. 5rem;
+        font-weight: 700;
+        color: #294264;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .table-modern thead {
+            display: none;
+        }
+
+        .table-modern tbody tr {
+            display: block;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e8ecf1;
+            border-radius: 12px;
+        }
+
+        . table-modern tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+            .table-modern tbody td:: before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #1d5bbf;
+            }
+
+        .action-buttons {
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+    }
+
+    .filter-section {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        border: 1px solid #e8ecf1;
+    }
+
+    .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-group label {
+        font-weight: 600;
+        color: #294264;
+        font-size: 0.9rem;
+    }
+
+    .filter-input {
+        padding: 0.75rem;
+        border: 2px solid #e8ecf1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        background: white;
+    }
+
+    .filter-input:focus {
+        outline: none;
+        border-color: #1d5bbf;
+        box-shadow: 0 0 0 3px rgba(29, 91, 191, 0.1);
+    }
+
+    .filter-actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-end;
+    }
+
+    .btn-filter, .btn-clear {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    .btn-filter {
+        background: linear-gradient(135deg, #1d5bbf 0%, #0d3a7d 100%);
+        color: white;
+    }
+
+    .btn-filter:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(29, 91, 191, 0.3);
+    }
+
+    .btn-clear {
+        background: #f0f4f8;
+        color: #5a6a7a;
+    }
+
+    .btn-clear:hover {
+        background: #e8ecf1;
+        color: #294264;
+    }
+
+    /* at media (max-width: 768px) {
+        .filter-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-actions {
+            flex-direction: column;
+        }
+
+        .btn-filter, .btn-clear {
+            width: 100%;
+            justify-content: center;
+        }
+    } */
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <div>
+            <h1 class="page-title">💳 Transactions</h1>
+            <p class="page-subtitle">Track and manage all your income and expenses</p>
+        </div>
+        <button type="button" class="btn-add" id="btnAddTransaction">
+            <span>➕</span> Add Transaction
+        </a>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="summary-cards">
+    <div class="summary-card">
+        <div class="summary-icon total">📊</div>
+        <div class="summary-info">
+            <h4>Total Transactions</h4>
+            <p>@Model.Transactions.Count()</p>
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-icon income">📈</div>
+        <div class="summary-info">
+            <h4>Total Amount</h4>
+            <p style="color: #22a559;">@Model.Transactions.Where(t => t.Amount > 0).Sum(t => t.Amount).ToString("C")</p>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Search and Filter Section -->
+<div class="filter-section">
+    <form asp-controller="Transaction" asp-action="Index" method="get" class="filter-form">
+        <div class="filter-grid">
+            <div class="filter-group">
+                <label for="searchString">🔍 Search</label>
+                <input type="text" 
+                       id="searchString" 
+                       name="searchString" 
+                       value="@Model.SearchString" 
+                       placeholder="Search by transaction name..." 
+                       class="filter-input" />
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryId">📂 Category</label>
+                <select asp-for="TransactionModel.CategoryId" 
+                        name="categoryId" 
+                        id="categoryId" 
+                        asp-items="Model.CategoryList" 
+                        class="filter-input">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="startDate">📅 From Date</label>
+                <input type="date" 
+                       id="startDate" 
+                       name="startDate" 
+                       value="@Model.StartDate?.ToString("yyyy-MM-dd")" 
+                       class="filter-input" />
+            </div>
+
+            <div class="filter-group">
+                <label for="endDate">📅 To Date</label>
+                <input type="date" 
+                       id="endDate" 
+                       name="endDate" 
+                       value="@Model.EndDate?.ToString("yyyy-MM-dd")" 
+                       class="filter-input" />
+            </div>
+
+            <div class="filter-group">
+                <label for="sortBy">⬆️ Sort By</label>
+                <select id="sortBy" name="sortBy" class="filter-input">
+                    <option value="date" selected>Date (Newest First)</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="amount-desc">Amount (High to Low)</option>
+                    <option value="amount-asc">Amount (Low to High)</option>
+                    <option value="category">Category</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="btn-filter">
+                🔍 Apply Filters
+            </button>
+            <a asp-action="Index" class="btn-clear">
+                ✖️ Clear All
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Transactions Table -->
+<div class="table-card">
+    @if (Model.Transactions.Any())
+    {
+        <table class="table table-modern">
+            <thead>
+                <tr>
+                    <th>Transaction</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Transactions)
+                {
+                    <tr>
+                        <td data-label="Transaction">
+                            <span class="transaction-name">@Html.DisplayFor(modelItem => item.Name)</span>
+                        </td>
+                        <td data-label="Amount">
+                            <span class="@(item.Amount >= 0 ? "amount-positive" : "amount-negative")">
+                                @item.Amount.ToString("C")
+                            </span>
+                        </td>
+                        <td data-label="Date">
+                            <span class="date-text">@item.Date.ToString("MMM dd, yyyy")</span>
+                        </td>
+                        <td data-label="Category">
+                            <span class="category-badge">@Html.DisplayFor(modelItem => item.Category.Name)</span>
+                        </td>
+                        <td data-label="Actions">
+                            <div class="action-buttons">
+                                <button type="button" class="btn-action btn-edit" onclick="openEditTransactionModal(@item.Id)">
+                                    ✏️ Edit
+                                </button>
+                                <button type="button" class="btn-action btn-delete" onclick="openDeleteTransactionModal(@item.Id)">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">💸</div>
+            <h3>No Transactions Yet</h3>
+            <p>Start tracking your finances by adding your first transaction. </p>
+            <a asp-action="Create" class="btn-add" style="background: #1d5bbf; color: white; margin-top: 1rem;" onclick="openCreateTransactionModal()">
+                ➕ Add Your First Transaction
+            </a>
+        </div>
+    }
+</div>
+
+
+<div class="modal fade" id="transactionModal" tabindex="-1" aria-labelledby="transactionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="transactionModalContent">
+            <!-- Content loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/transaction-modal.js"></script>
+}

@@ -1,0 +1,23 @@
+﻿@model Budget.MVC.NathanJenner.Models.CategoryModel
+
+<div class="modal-header">
+    <h5 class="modal-title">➕ Add New Category</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form id="categoryCreateForm">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g., Groceries, Rent, Salary" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div id="createErrorMessage" class="alert alert-danger d-none"></div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Category</button>
+    </div>
+</form>
+
+<script src="~/js/category-modal.js"></script>

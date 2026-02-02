@@ -1,0 +1,408 @@
+﻿@model IEnumerable<Budget.MVC.NathanJenner.Models.CategoryModel>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #1d5bbf 0%, #0d3a7d 100%);
+        color: white;
+        padding: 2.5rem 2rem;
+        border-radius: 16px;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+    .page-header-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .page-subtitle {
+        opacity: 0.9;
+        margin: 0.5rem 0 0 0;
+        font-size: 1rem;
+    }
+
+    .btn-add {
+        background: white;
+        color: #1d5bbf;
+        padding: 0.85rem 1.75rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            color: #0d3a7d;
+        }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.75rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e8ecf1;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #1d5bbf 0%, #0d3a7d 100%);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(29,91,191,0.15);
+        }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    . category-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .category-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #294264;
+        margin: 0;
+    }
+
+    .category-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f0f4f8;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 0.6rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+    }
+
+    .btn-edit {
+        background: #e8f0fe;
+        color: #1d5bbf;
+    }
+
+        .btn-edit:hover {
+            background: #1d5bbf;
+            color: white;
+        }
+
+    .btn-details {
+        background: #f0f4f8;
+        color: #5a6a7a;
+    }
+
+        .btn-details:hover {
+            background: #5a6a7a;
+            color: white;
+        }
+
+    .btn-delete {
+        background: #fde8e8;
+        color: #e74c3c;
+    }
+
+        .btn-delete:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+    .stats-bar {
+        background: linear-gradient(135deg, #f8fafc 0%, #f0f4f8 100%);
+        border-radius: 12px;
+        padding: 1. 5rem 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .stats-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .stats-icon {
+        width: 45px;
+        height: 45px;
+        background: white;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .stats-info h4 {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #6b7c93;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    . stats-info p {
+        margin: 0.15rem 0 0 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #1d5bbf;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e8ecf1;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    .empty-state h3 {
+        color: #294264;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        color: #6b7c93;
+        margin-bottom: 1.5rem;
+    }
+
+    .tips-section {
+        margin-top: 2rem;
+        background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+        border-radius: 12px;
+        padding: 2rem;
+    }
+
+    .tips-title {
+        color: #1d5bbf;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+
+        .tips-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: #3a4a5c;
+            font-size: 0.95rem;
+        }
+
+    .tip-icon {
+        color: #22a559;
+        font-weight: bold;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .stats-bar {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .category-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-content">
+        <div>
+            <h1 class="page-title">🏷️ Categories</h1>
+            <p class="page-subtitle">Organize your transactions with custom categories</p>
+        </div>
+        <button type="button" class="btn-add" id="btnAddCategory">
+            <span>➕</span> Add Category
+        </button>
+    </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stats-item">
+        <div class="stats-icon">📁</div>
+        <div class="stats-info">
+            <h4>Total Categories</h4>
+            <p>@Model.Count()</p>
+        </div>
+    </div>
+    <div class="stats-item">
+        <div class="stats-icon">✨</div>
+        <div class="stats-info">
+            <h4>Organize Your Budget</h4>
+            <p style="font-size: 0.95rem; color: #5a6a7a;">Create categories to track spending patterns</p>
+        </div>
+    </div>
+</div>
+
+<!-- Categories Grid -->
+@if (Model.Any())
+{
+    <div class="categories-grid">
+        @foreach (var item in Model)
+        {
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">📂</div>
+                    <h3 class="category-name">@Html.DisplayFor(modelItem => item.Name)</h3>
+                </div>
+                <div class="category-actions">
+                    <button type="button" class="btn-action btn-edit" onclick="openEditCategoryModal(@item.Id)">
+                        ✏️ Edit
+                    </button>
+                    <button type="button" class="btn-action btn-delete" onclick="openDeleteCategoryModal(@item.Id)">
+                        🗑️ Delete
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <div class="empty-state-icon">📁</div>
+        <h3>No Categories Yet</h3>
+        <p>Create categories to organize your income and expenses.</p>
+        <a asp-action="Create" class="btn-add" style="background: #1d5bbf; color: white;" onclick="openCreateCategoryModal()">
+            ➕ Create Your First Category
+        </a>
+    </div>
+}
+
+<!-- Tips Section -->
+<div class="tips-section">
+    <h4 class="tips-title">💡 Category Tips</h4>
+    <ul class="tips-list">
+        <li>
+            <span class="tip-icon">✓</span>
+            <span>Create specific categories like "Groceries", "Rent", or "Entertainment" for better tracking</span>
+        </li>
+        <li>
+            <span class="tip-icon">✓</span>
+            <span>Use separate categories for income sources (Salary, Freelance, Investments)</span>
+        </li>
+        <li>
+            <span class="tip-icon">✓</span>
+            <span>Keep category names short and descriptive for easy identification</span>
+        </li>
+        <li>
+            <span class="tip-icon">✓</span>
+            <span>Review and consolidate categories periodically to maintain organization</span>
+        </li>
+    </ul>
+</div>
+
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="categoryModalContent">
+            <!-- Content loaded here -->
+        </div>
+    </div>
+</div>
+
+<script src="~/js/category-modal.js"></script>

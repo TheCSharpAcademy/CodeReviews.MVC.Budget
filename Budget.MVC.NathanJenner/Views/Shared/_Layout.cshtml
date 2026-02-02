@@ -1,0 +1,296 @@
+﻿<! DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Budget Tracker</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Budget.MVC.NathanJenner.styles.css" asp-append-version="true" />
+    <style>
+        : root {
+            --primary-blue: #1d5bbf;
+            --primary-dark: #0d3a7d;
+            --text-dark: #294264;
+            --text-muted: #6b7c93;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Modern Navbar */
+        .navbar-modern {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%) !important;
+            padding: 0.75rem 0;
+            box-shadow: 0 4px 20px rgba(13, 58, 125, 0.25);
+            border: none;
+        }
+
+            .navbar-modern . navbar-brand {
+                color: white !important;
+                font-weight: 700;
+                font-size: 1.35rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                transition: all 0.3s ease;
+            }
+
+                .navbar-modern .navbar-brand:hover {
+                    opacity: 0.9;
+                    transform: scale(1.02);
+                }
+
+        .brand-icon {
+            font-size: 1.5rem;
+        }
+
+        .navbar-modern . nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 0.6rem 1. 25rem !important;
+            margin: 0 0.15rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .navbar-modern .nav-link:hover {
+                color: white !important;
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .navbar-modern .nav-link.active {
+                color: white !important;
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+        .navbar-modern .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem 0.75rem;
+        }
+
+        .navbar-modern .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        . nav-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Quick Action Button in Navbar */
+        .nav-btn-add {
+            background: white;
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+            padding: 0.5rem 1.25rem !important;
+            border-radius: 50px;
+            margin-left: 0.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+            .nav-btn-add:hover {
+                background: #f0f7ff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .footer-modern {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #071d3f 100%);
+            color: white;
+            padding: 2. 5rem 0 1.5rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-brand-icon {
+            font-size: 2rem;
+        }
+
+        .footer-brand-text h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .footer-brand-text p {
+            margin: 0.25rem 0 0 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        . footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+            .footer-links a {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+            }
+
+                . footer-links a:hover {
+                    color: white;
+                }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+            .footer-bottom a {
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                margin-left: 0.5rem;
+            }
+
+                .footer-bottom a:hover {
+                    text-decoration: underline;
+                }
+
+        @@media (max-width: 768px) {
+            .navbar-modern .navbar-nav {
+                padding: 1rem 0;
+            }
+
+            .navbar-modern .nav-link {
+                padding: 0.75rem 1rem !important;
+                margin: 0.25rem 0;
+            }
+
+            .nav-btn-add {
+                margin: 0.5rem 0;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- page header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-modern">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon">💰</span>
+                    Budget Tracker
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                <span class="nav-icon">🏠</span> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Transaction" asp-action="Index">
+                                <span class="nav-icon">💳</span> Transactions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Category" asp-action="Index">
+                                <span class="nav-icon">🏷️</span> Categories
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- main page content -->
+    <div class="container main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- page footer -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-brand-icon">💰</span>
+                    <div class="footer-brand-text">
+                        <h4>Budget Tracker</h4>
+                        <p>Take control of your finances</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a asp-area="" asp-controller="Home" asp-action="Index">
+                        <span>🏠</span> Home
+                    </a>
+                    <a asp-area="" asp-controller="Transaction" asp-action="Index">
+                        <span>💳</span> Transactions
+                    </a>
+                    <a asp-area="" asp-controller="Category" asp-action="Index">
+                        <span>🏷️</span> Categories
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Budget Tracker.  All rights reserved.  |
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/transaction-modal.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
